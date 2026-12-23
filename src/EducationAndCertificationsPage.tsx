@@ -4,6 +4,7 @@ import { ExperienceCard } from "./Components/ExperienceCard";
 import SchoolIcon from "@mui/icons-material/School";
 import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import { Reveal } from "./Components/Reveal";
 import data from "./data.json";
 
 interface Education {
@@ -28,8 +29,8 @@ export const EducationAndCertificationsPage = () => {
     <Box
       sx={{
         width: "100%",
-        py: { xs: 5, md: 7 },
-        backgroundColor: "#fcfcfc",
+        py: { xs: 7, md: 11 },
+        backgroundColor: "#f5f7f6",
       }}
     >
       <Container maxWidth="lg">
@@ -40,6 +41,7 @@ export const EducationAndCertificationsPage = () => {
         />
 
         {/* Two-Column Grid: Education on Left, Certifications on Right */}
+        <Reveal>
         <Grid
           container
           spacing={{ xs: 5, md: 6 }}
@@ -53,13 +55,13 @@ export const EducationAndCertificationsPage = () => {
                   width: 38,
                   height: 38,
                   borderRadius: "10px",
-                  backgroundColor: "rgba(118, 16, 247, 0.08)",
+                  backgroundColor: "rgba(var(--brand-rgb), 0.08)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <SchoolIcon sx={{ color: "#7610f7", fontSize: 22 }} />
+                <SchoolIcon sx={{ color: "var(--brand)", fontSize: 22 }} />
               </Box>
               <Typography
                 variant="h6"
@@ -96,13 +98,13 @@ export const EducationAndCertificationsPage = () => {
                   width: 38,
                   height: 38,
                   borderRadius: "10px",
-                  backgroundColor: "rgba(118, 16, 247, 0.08)",
+                  backgroundColor: "rgba(var(--brand-rgb), 0.08)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <WorkspacePremiumIcon sx={{ color: "#7610f7", fontSize: 22 }} />
+                <WorkspacePremiumIcon sx={{ color: "var(--brand)", fontSize: 22 }} />
               </Box>
               <Typography
                 variant="h6"
@@ -133,13 +135,13 @@ export const EducationAndCertificationsPage = () => {
                     gap: 2.2,
                     p: { xs: 2.5, md: 2.8 },
                     borderRadius: 3,
-                    border: "1px solid rgba(118, 16, 247, 0.12)",
+                    border: "1px solid rgba(var(--brand-rgb), 0.12)",
                     backgroundColor: "#ffffff",
                     boxShadow: "0 2px 8px rgba(0, 0, 0, 0.02)",
                     transition: "box-shadow 0.25s ease, border-color 0.25s ease, transform 0.2s ease",
                     "&:hover": {
-                      boxShadow: "0 8px 24px rgba(118, 16, 247, 0.1)",
-                      borderColor: "rgba(118, 16, 247, 0.3)",
+                      boxShadow: "0 8px 24px rgba(var(--brand-rgb), 0.1)",
+                      borderColor: "rgba(var(--brand-rgb), 0.3)",
                       transform: "translateY(-2px)",
                     },
                   }}
@@ -151,14 +153,14 @@ export const EducationAndCertificationsPage = () => {
                       width: 44,
                       height: 44,
                       borderRadius: 2,
-                      backgroundColor: "rgba(118, 16, 247, 0.08)",
+                      backgroundColor: "rgba(var(--brand-rgb), 0.08)",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                       mt: "2px",
                     }}
                   >
-                    <WorkspacePremiumIcon sx={{ color: "#7610f7", fontSize: 24 }} />
+                    <WorkspacePremiumIcon sx={{ color: "var(--brand)", fontSize: 24 }} />
                   </Box>
 
                   {/* Cert Info */}
@@ -171,9 +173,9 @@ export const EducationAndCertificationsPage = () => {
                         fontSize: 11.5,
                         fontWeight: 600,
                         letterSpacing: "0.3px",
-                        color: "#7610f7",
-                        backgroundColor: "rgba(118, 16, 247, 0.07)",
-                        border: "1px solid rgba(118, 16, 247, 0.16)",
+                        color: "var(--brand)",
+                        backgroundColor: "rgba(var(--brand-rgb), 0.07)",
+                        border: "1px solid rgba(var(--brand-rgb), 0.16)",
                         borderRadius: "6px",
                         height: 24,
                         "& .MuiChip-label": { px: 1.5 },
@@ -215,7 +217,7 @@ export const EducationAndCertificationsPage = () => {
                           textTransform: "none",
                           fontSize: 12.5,
                           fontWeight: 600,
-                          color: "#7610f7",
+                          color: "var(--brand)",
                           px: 0,
                           minWidth: 0,
                           "&:hover": {
@@ -233,6 +235,7 @@ export const EducationAndCertificationsPage = () => {
             </Box>
           </Grid>
         </Grid>
+        </Reveal>
       </Container>
     </Box>
   );

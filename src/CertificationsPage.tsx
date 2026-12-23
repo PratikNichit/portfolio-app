@@ -49,12 +49,12 @@ export const CertificationsPage = () => {
               gap: 2.5,
               p: { xs: 2.5, md: 3 },
               borderRadius: 3,
-              border: "1px solid rgba(118, 16, 247, 0.12)",
-              backgroundColor: "rgba(118, 16, 247, 0.03)",
+              border: "1px solid rgba(var(--brand-rgb), 0.12)",
+              backgroundColor: "rgba(var(--brand-rgb), 0.03)",
               transition: "box-shadow 0.2s, border-color 0.2s",
               "&:hover": {
-                boxShadow: "0 4px 20px rgba(118, 16, 247, 0.1)",
-                borderColor: "rgba(118, 16, 247, 0.25)",
+                boxShadow: "0 4px 20px rgba(var(--brand-rgb), 0.1)",
+                borderColor: "rgba(var(--brand-rgb), 0.25)",
               },
             }}
           >
@@ -65,14 +65,14 @@ export const CertificationsPage = () => {
                 width: 44,
                 height: 44,
                 borderRadius: 2,
-                backgroundColor: "rgba(118, 16, 247, 0.1)",
+                backgroundColor: "rgba(var(--brand-rgb), 0.1)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 mt: "2px",
               }}
             >
-              <VerifiedIcon sx={{ color: "#7610f7", fontSize: 24 }} />
+              <VerifiedIcon sx={{ color: "var(--brand)", fontSize: 24 }} />
             </Box>
 
             {/* Content */}
@@ -86,9 +86,9 @@ export const CertificationsPage = () => {
                   fontSize: 11,
                   fontWeight: 600,
                   letterSpacing: "0.3px",
-                  color: "#7610f7",
-                  backgroundColor: "rgba(118, 16, 247, 0.07)",
-                  border: "1px solid rgba(118, 16, 247, 0.16)",
+                  color: "var(--brand)",
+                  backgroundColor: "rgba(var(--brand-rgb), 0.07)",
+                  border: "1px solid rgba(var(--brand-rgb), 0.16)",
                   borderRadius: "6px",
                   height: 24,
                   "& .MuiChip-label": { px: 1.5 },
@@ -133,7 +133,7 @@ export const CertificationsPage = () => {
                     textTransform: "none",
                     fontSize: 12.5,
                     fontWeight: 600,
-                    color: "#7610f7",
+                    color: "var(--brand)",
                     px: 0,
                     minWidth: 0,
                     "&:hover": {

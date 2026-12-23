@@ -2,6 +2,7 @@ import { Box, Stack, IconButton, Typography, Slide } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 
 import { ContactForm } from "./ContactForm";
+import { Logo } from "./Logo";
 interface Props {
   open: boolean;
   handleClose: () => void;
@@ -61,20 +62,14 @@ export const FormModal = ({ handleClose, open }: Props) => {
               },
             }}
           >
-            <img
-              src="/icon.webp"
-              alt="icon"
-              style={{
-                width: "100%",
-                height: "auto",
-              }}
-            />
+            <Logo />
           </Box>
 
           <IconButton
             color="secondary"
             onClick={handleClose}
             size="large"
+            aria-label="Close"
             sx={{ borderRadius: 1 }}
           >
             <CloseIcon />

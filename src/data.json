@@ -50,7 +50,7 @@
   },
   "aboutMePage": {
     "para1": "I'm a <strong>Full Stack Developer</strong> mainly focusing on building and managing Web, Mobile, and Windows Applications that lead to the success of the overall product. Check out some of my work in the Projects section.",
-    "para2": "I also like sharing content related to the stuff that I have learned over the years in Software Development so it can help other people in the Dev Community. Feel free to connect or follow me on my <strong> <a href=\"https://www.linkedin.com/in/pratik-nichit-a58a83206/\" style=\"color: #7610f7; text-decoration: none;\">LinkedIn</a> </strong> and <strong> <a href=\"https://github.com/PratikNichit/\" style=\"color: #7610f7; text-decoration: none;\">GitHub</a> </strong>, where I am open to discussion and collaboration related to Software Development and Programming.",
+    "para2": "I also like sharing content related to the stuff that I have learned over the years in Software Development so it can help other people in the Dev Community. Feel free to connect or follow me on my <strong> <a href=\"https://www.linkedin.com/in/pratik-nichit-a58a83206/\">LinkedIn</a> </strong> and <strong> <a href=\"https://github.com/PratikNichit/\">GitHub</a> </strong>, where I am open to discussion and collaboration related to Software Development and Programming.",
     "para3": "I'm open to job opportunities where I can contribute, learn, and grow. If you have a good opportunity that matches my skills and experience, then don't hesitate to contact me.",
     "skills": [
       {
@@ -173,13 +173,18 @@
             "link": "/logos/zod.png"
           }
         ],
-        "gitLink": "https://github.com/PratikNichit/REPLACE-WITH-REPO-NAME",
         "viewLink": "https://atlas-asset-management-system.vercel.app/",
         "details": {
           "para1": "The Asset Management SaaS Platform is a responsive, multi-tenant web application built with reusable Material UI components, covering dashboards, forms, tables and reporting interfaces.",
           "para2": "It supports asset registration, assignment, transfer and maintenance, along with QR identification and a full asset history. Analytics dashboards include KPI cards, cost analysis and reports.",
           "para3": "Built using React.js and TypeScript, with Redux Toolkit and React Query for state and data fetching, and React Hook Form with Zod for reliable form validation."
-        }
+        },
+        "featured": true,
+        "highlights": [
+          "Asset registration, assignment, transfer and maintenance",
+          "QR identification with a full asset history",
+          "KPI cards, cost analysis and reports"
+        ]
       },
       {
         "title": "PratikGroup",
@@ -208,8 +213,6 @@
             "link": "/logos/PostgresSQL.png"
           }
         ],
-        "gitLink": "https://github.com/PratikNichit/REPLACE-WITH-REPO-NAME",
-        "viewLink": "#",
         "details": {
           "para1": "PratikGroup is a cross-platform app for Android, iOS and Web that digitized inventory, sales, invoicing, customer, vendor and staff management for a real retail store in Wagholi, Pune, replacing paper records and Excel sheets.",
           "para2": "It generates branded PDF invoices with an Indian number-to-words converter (Lakhs/Crores), shareable via WhatsApp and email in under 10 seconds, with a searchable invoice history. Sales analytics dashboards show monthly KPIs, weekly bar charts and cash vs. online breakdowns, along with a one-tap monthly sales report exported as PDF.",
@@ -224,34 +227,33 @@
         "techUsed": [
           {
             "name": "React",
-            "link": "/logos/react.svg"
+            "link": "/logos/React.png"
           },
           {
             "name": "TypeScript",
-            "link": "/logos/typescript.svg"
+            "link": "/logos/TypeScript.png"
           },
           {
             "name": "Vite",
-            "link": "/logos/vite.svg"
+            "link": "/logos/Vite.js.png"
           },
           {
             "name": "Material-UI",
-            "link": "/logos/material-ui.svg"
+            "link": "/logos/Material UI.png"
           },
           {
             "name": "Axios",
-            "link": "/logos/axios.svg"
+            "link": "/logos/axios.png"
           },
           {
             "name": "Recharts",
-            "link": "/logos/recharts.svg"
+            "link": "/logos/Recharts.png"
           },
           {
             "name": "jsPDF",
-            "link": "/logos/jspdf.svg"
+            "link": "/logos/jsPDF.png"
           }
         ],
-        "gitLink": "https://github.com/PratikNichit/REPLACE-WITH-REPO-NAME",
         "details": {
           "para1": "The Invoice & Inventory Management System is a B2B application that brings customer management, invoice generation, stock tracking and analytics dashboards into one place, integrated with REST APIs.",
           "para2": "Invoices can be exported as PDFs with QR codes, and analytics dashboards present the data visually.",
@@ -296,7 +298,7 @@
         "title": "Sticky Notes",
         "subTitle": "The Notes Application is a modern and intuitive web platform designed to efficiently manage notes. Built using React and Firebase Firestore",
         "imageUrl": "/note-banner.webp",
-        "projectOverView": "A web app for creating, updating, and deleting notes and to-do lists, with persistent storage using local storage.",
+        "projectOverView": "A web app for creating, viewing and deleting notes, synced across devices with Firebase Firestore.",
         "techUsed": [
           {
             "name": "React",
@@ -327,7 +329,7 @@
         "techUsed": [
           {
             "name": "React Native",
-            "link": "/logos/react.svg"
+            "link": "/logos/React.png"
           },
           {
             "name": "Expo",
@@ -343,12 +345,17 @@
           }
         ],
         "gitLink": "https://github.com/PratikNichit/RaiseIT_App_Final",
-        "viewLink": "https://raiseit.example.com",
         "details": {
           "para1": "The RaiseIT App is a mobile application designed to streamline the process of reporting grievances to the local municipal corporation. The app allows citizens to create posts with detailed descriptions, images, locations, and tags to highlight specific issues. These posts are visible in a user-friendly feed where other users can view, like, and engage with them",
           "para2": "The application leverages a modern tech stack to ensure robust performance and usability. React Native, powered by Expo, forms the foundation for developing a cross-platform mobile app. Firebase plays a crucial role by providing real-time database capabilities for instant updates, user authentication for secure access, and cloud storage for media uploads.",
           "para3": "Form handling and validation are efficiently managed with Formik and Yup, while React Navigation provides a smooth navigation experience. To persist data locally, the app utilizes AsyncStorage for user information caching."
-        }
+        },
+        "featured": true,
+        "highlights": [
+          "Report issues with photos, location and tags",
+          "Community feed to view, like and engage",
+          "Live updates and secure sign-in with Firebase"
+        ]
       },
       {
         "title": "Portfolio Website",
@@ -382,57 +389,52 @@
         }
       },
       {
-        "title": "Sanika Plast Business Portfolio",
-        "subTitle": "Corporate portfolio site highlighting Sanika Plast Pvt. Ltd., a precision plastic manufacturing company in Pune.",
-        "imageUrl": "/sanikaplast-banner.webp",
-        "projectOverView": "A professional web portfolio developed to showcase Sanika Plast Pvt. Ltd.'s manufacturing capabilities, certifications, client base, and contact features.",
+        "title": "Sanika Plast – Corporate Website Development",
+        "subTitle": "A modern corporate website for Sanika Plast Pvt. Ltd., showcasing its plastic injection molding capabilities, manufacturing infrastructure, and industry expertise.",
+        "imageUrl": "/sanikaplast.webp",
+        "bannerImage": "/sanikaplastbanner.webp",
+        "projectOverView": "Designed and developed a modern corporate website to establish Sanika Plast Pvt. Ltd.'s digital presence and showcase its manufacturing capabilities, product portfolio, infrastructure, certifications, and industry expertise.",
         "techUsed": [
+          {
+            "name": "Astro",
+            "link": "https://astro.build/assets/press/astro-icon-light-gradient.svg"
+          },
           {
             "name": "React",
             "link": "https://reactjs.org/logo-og.png"
           },
           {
-            "name": "TypeScript",
-            "link": "https://www.svgrepo.com/show/354259/typescript.svg"
-          },
-          {
-            "name": "Vite",
-            "link": "https://vitejs.dev/logo.svg"
-          },
-          {
             "name": "Tailwind CSS",
-            "link": "https://www.svgrepo.com/show/448234/tailwind-css-icon.svg"
+            "link": "/logos/Tailwind-CSS.png"
           },
           {
-            "name": "Framer Motion",
-            "link": "https://www.svgrepo.com/show/353347/framer-motion-icon.svg"
+            "name": "Supabase",
+            "link": "https://supabase.com/favicon/favicon-196x196.png"
           },
           {
-            "name": "React Router",
-            "link": "https://reactrouter.com/favicon.ico"
-          },
-          {
-            "name": "Radix UI",
-            "link": "https://www.svgrepo.com/show/499335/radix-ui.svg"
-          },
-          {
-            "name": "Lucide Icons",
-            "link": "https://www.svgrepo.com/show/354021/lucide.svg"
+            "name": "Vercel",
+            "link": "https://assets.vercel.com/image/upload/front/favicon/vercel/180x180.png"
           }
         ],
-        "viewLink": "https://sanikaplast.vercel.app/",
-        "gitLink": "https://github.com/PratikNichit/Sanika-plast-portfolio",
+        "viewLink": "https://www.sanikaplast.com/",
         "details": {
-          "para1": "Sanika Plast Pvt. Ltd. is a Pune-based private limited company (CIN: U25209PN2018PTC180565), established in December 2018. They specialize in manufacturing precision rubber and plastic components for industrial use and hold multiple certifications.",
-          "para2": "The website is built with a modern stack—React, TypeScript, Vite, and styled via Tailwind CSS—offering responsive layouts and engaging animations powered by Framer Motion. It features modular components from Radix UI and intuitive client-side routing via React Router.",
-          "para3": "Key sections include company overview, product galleries, certifications, client logos, and a contact form with toast notifications. It provides a robust yet lightweight showcase of Sanika Plast’s brand identity, capabilities, and technology-driven approach."
-        }
+          "para1": "Sanika Plast Pvt. Ltd. is a Pune-based plastic injection molding manufacturer specializing in precision plastic components and sub-assemblies for the automotive and white goods industries. Its manufacturing capabilities include injection molding, tool manufacturing, screen and pad printing, hot stamping, and sub-assembly operations.",
+          "para2": "The website is developed using Astro, React, and Tailwind CSS, with a focus on performance, responsive layouts, and a seamless user experience. Supabase powers the backend functionality, while Vercel provides hosting and deployment.",
+          "para3": "The website features dedicated sections for company information, manufacturing capabilities, products, infrastructure, certifications, customer portfolio, and contact information. It provides a professional digital platform to communicate the company's manufacturing expertise, quality standards, and capabilities to potential customers and business partners."
+        },
+        "featured": true,
+        "highlights": [
+          "Modern, responsive corporate website with performance-focused architecture",
+          "Manufacturing capabilities, product galleries, certifications, and customer portfolio",
+          "Supabase integration for backend functionality",
+          "Vercel hosting with a custom domain"
+        ]
       },
       {
         "title": "Network Analyzer Tool",
         "subTitle": "The Network Analyzer Tool is a Python-based application for capturing and analyzing network traffic in real time Using Scapy",
         "imageUrl": "/netwatcher-banner.webp",
-        "projectOverView": "A web app that fetches real-time weather updates for any location using a public API.",
+        "projectOverView": "A command-line tool that captures live network traffic, classifies packets by protocol and exports the results to CSV.",
         "techUsed": [
           {
             "name": "Python",
@@ -440,10 +442,9 @@
           },
           {
             "name": "Scapy",
-            "link": "https://mikeward.net/wp-content/uploads/2019/07/logo.png"
+            "link": "/logos/scapy.png"
           }
         ],
-        "gitLink": "https://github.com/PratikNichit/NetWatcher-2.0",
         "details": {
           "para1": "The Network Analyzer Tool is a Python-based application for capturing and analyzing network traffic in real time. Using Scapy, it can sniff packets on a selected network interface and classify them by protocol, such as TCP, UDP, ICMP, and ARP. It helps with network diagnostics, security analysis, and troubleshooting. Key features include filtering packets, exporting data to CSV, and displaying network traffic statistics, making it useful for network administrators and cybersecurity professionals",
           "para2": "Built with Python, the tool leverages Scapy for packet manipulation and analysis. Tabulate presents data in a readable table format, while Python’s CSV module enables exporting packet logs. The logging module records events and errors for debugging. These technologies work together to provide an efficient and flexible network analysis solution.",

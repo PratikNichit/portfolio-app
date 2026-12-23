@@ -1,7 +1,10 @@
 import { createTheme, ThemeProvider } from "@mui/material/styles";
+import GlobalStyles from "@mui/material/GlobalStyles";
+import { MotionConfig } from "framer-motion";
 import { HomePage } from "./HomePage";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ProjectDetails } from "./ProjectDetails";
+import { brand } from "./brand";
 
 const theme = createTheme({
   palette: {
@@ -10,8 +13,9 @@ const theme = createTheme({
       contrastText: "#000000",
     },
     secondary: {
-      main: "#7610f7", // Secondary
-      contrastText: "#ffff",
+      main: brand.main, // Secondary
+      dark: brand.dark,
+      contrastText: "#ffffff",
     },
     info: {
       main: "#000000", // Warning
@@ -20,19 +24,33 @@ const theme = createTheme({
   },
   typography: {
     fontFamily: "Quicksand, Inconsolata, Arial, sans-serif",
-    h1: { fontFamily: "Inconsolata, monospace" },
   },
 });
+
+const brandVariables = (
+  <GlobalStyles
+    styles={{
+      ":root": {
+        "--brand": brand.main,
+        "--brand-dark": brand.dark,
+        "--brand-rgb": brand.rgb,
+      },
+    }}
+  />
+);
 
 function App() {
   return (
     <ThemeProvider theme={theme}>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/ProjectDetails/:title" element={<ProjectDetails />} />
-        </Routes>
-      </BrowserRouter>
+      {brandVariables}
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/ProjectDetails/:title" element={<ProjectDetails />} />
+          </Routes>
+        </BrowserRouter>
+      </MotionConfig>
     </ThemeProvider>
   );
 }

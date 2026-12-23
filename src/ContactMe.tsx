@@ -8,6 +8,7 @@ import {
 } from "@mui/material";
 import MessageOutlinedIcon from "@mui/icons-material/MessageOutlined";
 import { FormModal } from "./Components/FormModal";
+import { Reveal } from "./Components/Reveal";
 import { useState } from "react";
 
 export const ContactMe = () => {
@@ -16,15 +17,15 @@ export const ContactMe = () => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
   return (
-    <Box>
-      <Container sx={{ mt: 5 }}>
+    <Box component="section" id="contact" sx={{ py: { xs: 7, md: 10 } }}>
+      <Container>
+        <Reveal>
         <Stack
           sx={{
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            mt: 5,
           }}
           spacing={3}
         >
@@ -56,7 +57,7 @@ export const ContactMe = () => {
               },
             }}
           >
-            Feel free to Contact me I will get back to you as soon as possible
+            Send me a message and I will get back to you as soon as possible.
           </Typography>
           <Button
             size="large"
@@ -64,7 +65,7 @@ export const ContactMe = () => {
             color="secondary"
             startIcon={<MessageOutlinedIcon />}
             sx={{
-              borderRadius: 8,
+              borderRadius: 2,
               textTransform: "none",
               fontSize: {
                 xs: 16,
@@ -86,6 +87,7 @@ export const ContactMe = () => {
             <FormModal open={open} handleClose={handleClose} />
           </Modal>
         </Stack>
+        </Reveal>
       </Container>
     </Box>
   );

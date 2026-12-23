@@ -9,9 +9,10 @@ import { ContactMe } from "./ContactMe";
 import { FooterSection } from "./FooterSection";
 import data from "./data.json";
 import { useEffect } from "react";
+import type { Project } from "./types";
 
 export const HomePage = () => {
-  const projectList = data.projectPage.ProjectList;
+  const projectList: Project[] = data.projectPage.ProjectList;
 
   // Restore scroll position when coming back from ProjectDetails
   useEffect(() => {
@@ -21,6 +22,9 @@ export const HomePage = () => {
       sessionStorage.removeItem("homeScrollY"); // clear so fresh visits start at top
       const id = setTimeout(() => window.scrollTo({ top: y, behavior: "instant" }), 0);
       return () => clearTimeout(id);
+    } else if (window.location.hash) {
+      // Links such as /#projects: the section only exists once React has rendered
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
     } else {
       window.scrollTo(0, 0);
     }
@@ -31,8 +35,8 @@ export const HomePage = () => {
       <NavBar />
       <IntroPage />
       <AboutPage />
-      <ExperiencePage />
       <ProjectPage ProjectList={projectList} />
+      <ExperiencePage />
       <EducationAndCertificationsPage />
       <ContactMe />
       <FooterSection />

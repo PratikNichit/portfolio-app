@@ -14,13 +14,12 @@ export const FooterSection = () => {
   return (
     <Box
       sx={{
-        backgroundColor: "#7610f7",
+        backgroundColor: "var(--brand-dark)",
         height: {
           xs: "30rem",
           sm: "30rem",
           md: "22rem",
         },
-        mt: 5,
         pt: 5,
       }}
     >

@@ -1,50 +1,33 @@
-import { Typography, Stack } from "@mui/material";
-import { LineIcon } from "./LineIcon";
+import { Typography, Box } from "@mui/material";
+import { Reveal } from "./Reveal";
 
 interface Props {
-  title: String;
-  description: String;
+  title: string;
+  description: string;
 }
 
 export const SubTitle = ({ title, description }: Props) => {
   return (
-    <>
-      <Stack
-        spacing={2}
-        sx={{ alignItems: "center", justifyContent: "center" }}
-      >
+    <Reveal>
+      <Box sx={{ maxWidth: 640 }}>
         <Typography
           variant="h2"
           sx={{
-            textAlign: "center",
-            fontWeight: 800,
-            mt: 3,
-            pt: 3,
-            fontSize: {
-              xs: 25,
-              sm: 25,
-              md: 40,
-            },
+            fontWeight: 700,
+            fontSize: { xs: 30, md: 44 },
+            letterSpacing: "-0.02em",
+            lineHeight: 1.15,
+            color: "#16201d",
           }}
         >
           {title}
         </Typography>
-        <LineIcon />
         <Typography
-          variant="h2"
-          sx={{
-            textAlign: "center",
-            fontWeight: 500,
-            fontSize: {
-              xs: 17,
-              sm: 15,
-              md: 20,
-            },
-          }}
+          sx={{ mt: 1.5, fontWeight: 500, fontSize: { xs: 16, md: 18 }, color: "#55605c" }}
         >
           {description}
         </Typography>
-      </Stack>
-    </>
+      </Box>
+    </Reveal>
   );
 };

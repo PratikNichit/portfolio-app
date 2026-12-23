@@ -1,4 +1,4 @@
-import { Box, Button } from "@mui/material";
+import { Box, Button, Container } from "@mui/material";
 import { ExperienceCard } from "./Components/ExperienceCard";
 import { SubTitle } from "./Components/SubTitle";
 import DownloadingIcon from "@mui/icons-material/Downloading";
@@ -22,27 +22,19 @@ export const ExperiencePage = () => {
   };
 
   return (
-    <Box
-      sx={{
-        width: "100%",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        my: { xs: 4, md: 6 },
-        boxSizing: "border-box",
-      }}
+    <Container
+      component="section"
+      id="experience"
+      sx={{ py: { xs: 7, md: 11 } }}
     >
       <SubTitle
         title="Work Experience"
-        description="Here you find out more about my work experiences"
+        description="Where I have worked and what I built there."
       />
-      <Box sx={{ mt: { xs: 3, md: 5 } }} />
       <Box
         sx={{
-          width: "100%",
           maxWidth: 900,
-          px: { xs: 2, sm: 3, md: 4 },
-          boxSizing: "border-box",
+          mt: { xs: 4, md: 6 },
         }}
       >
         {jobs.map((job, index) => (
@@ -62,7 +54,7 @@ export const ExperiencePage = () => {
         color="secondary"
         startIcon={<DownloadingIcon />}
         sx={{
-          borderRadius: 8,
+          borderRadius: 2,
           textTransform: "none",
           fontSize: {
             xs: 16,
@@ -81,6 +73,6 @@ export const ExperiencePage = () => {
       >
         Download CV
       </Button>
-    </Box>
+    </Container>
   );
 };

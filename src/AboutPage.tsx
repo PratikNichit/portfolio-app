@@ -9,6 +9,7 @@ import {
 } from "@mui/material";
 import { SubTitle } from "./Components/SubTitle";
 import { SelfInfo } from "./Components/SelfInfo";
+import { Reveal } from "./Components/Reveal";
 import data from "./data.json";
 import { useState } from "react";
 import { FormModal } from "./Components/FormModal";
@@ -40,32 +41,35 @@ export const AboutPage = () => {
   const handleClose = () => setOpen(false);
 
   return (
-    <Box sx={{ backgroundColor: "#fcfcfc" }}>
-      <Container sx={{ margin: "10px auto" }}>
+    <Box
+      component="section"
+      id="about"
+      sx={{ backgroundColor: "#f5f7f6", py: { xs: 7, md: 11 } }}
+    >
+      <Container>
         <SubTitle
           title="About Me"
-          description="Here you will find more information about me, what I do, and my
-          current skills"
+          description="What I do, and the tools I use to do it."
         />
-        <Grid container spacing={5} sx={{ mt: 5 }}>
+        <Reveal>
+        <Grid container spacing={5} sx={{ mt: { xs: 0, md: 2 } }}>
           {/* Left Section */}
           <Grid item xs={12} sm={6}>
             <Box>
               <Typography variant="h2" sx={headingSx}>
-                Get to Know Me !
+                Get to know me
               </Typography>
-              <Typography>
-                <SelfInfo
-                  para1={aboutData.para1}
-                  para2={aboutData.para2}
-                  para3={aboutData.para3}
-                />
-              </Typography>
+              <SelfInfo
+                para1={aboutData.para1}
+                para2={aboutData.para2}
+                para3={aboutData.para3}
+              />
               <Button
                 variant="contained"
                 size="large"
                 color="secondary"
-                sx={{ my: 4 }}
+                sx={{ mt: 4, textTransform: "none", borderRadius: 2, fontWeight: 700 }}
+                disableElevation
                 onClick={handleOpen}
               >
                 Contact Me
@@ -76,7 +80,7 @@ export const AboutPage = () => {
           {/* Right Section */}
           <Grid item xs={12} sm={6}>
             <Typography variant="h2" sx={headingSx}>
-              My Skills
+              My skills
             </Typography>
             {aboutData.skills.map(({ category, items }) => (
               <Box key={category} sx={{ mb: 3 }}>
@@ -90,6 +94,8 @@ export const AboutPage = () => {
                       label={skill}
                       sx={{
                         borderRadius: 2,
+                        backgroundColor: "#fff",
+                        border: "1px solid rgba(0, 0, 0, 0.1)",
                         fontSize: { xs: 14, md: 16 },
                         fontWeight: 600,
                       }}
@@ -100,6 +106,7 @@ export const AboutPage = () => {
             ))}
           </Grid>
         </Grid>
+        </Reveal>
       </Container>
       <Modal open={open} onClose={handleClose}>
         <FormModal open={open} handleClose={handleClose} />

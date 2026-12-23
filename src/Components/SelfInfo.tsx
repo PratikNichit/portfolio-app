@@ -8,7 +8,10 @@ interface Props {
 
 export const SelfInfo = ({ para1, para2, para3 }: Props) => {
   return (
-    <Stack spacing={2}>
+    <Stack
+      spacing={2}
+      sx={{ "& a": { color: "var(--brand)", textUnderlineOffset: "3px" } }}
+    >
       <Typography
         variant="body1"
         sx={{

@@ -1,4 +1,6 @@
 import { Box, Typography, Chip } from "@mui/material";
+import { motion } from "framer-motion";
+import { Reveal } from "./Reveal";
 
 interface Props {
   role: string;
@@ -42,8 +44,8 @@ export const ExperienceCard = ({
             width: { xs: 14, sm: 16 },
             height: { xs: 14, sm: 16 },
             borderRadius: "50%",
-            backgroundColor: "#7610f7",
-            border: "3.5px solid rgba(118, 16, 247, 0.18)",
+            backgroundColor: "var(--brand)",
+            border: "3.5px solid rgba(var(--brand-rgb), 0.18)",
             flexShrink: 0,
             mt: "4px",
             zIndex: 1,
@@ -51,14 +53,18 @@ export const ExperienceCard = ({
         />
         {/* Connector line */}
         {!isLast && (
-          <Box
-            sx={{
-              width: "1.5px",
+          <motion.div
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            style={{
+              width: 2,
               flex: 1,
               minHeight: 40,
-              background:
-                "linear-gradient(to bottom, rgba(118,16,247,0.35), rgba(118,16,247,0.04))",
-              mt: "6px",
+              marginTop: 6,
+              transformOrigin: "top",
+              background: "rgba(var(--brand-rgb), 0.3)",
             }}
           />
         )}
@@ -72,6 +78,7 @@ export const ExperienceCard = ({
           pb: isLast ? 0 : { xs: 3.5, md: 5 },
         }}
       >
+        <Reveal>
         {/* Content card */}
         <Box
           sx={{
@@ -83,8 +90,8 @@ export const ExperienceCard = ({
             overflowWrap: "break-word",
             transition: "border-color 0.2s ease, box-shadow 0.2s ease",
             "&:hover": {
-              borderColor: "rgba(118, 16, 247, 0.15)",
-              boxShadow: "0 2px 12px rgba(118, 16, 247, 0.06)",
+              borderColor: "rgba(var(--brand-rgb), 0.15)",
+              boxShadow: "0 2px 12px rgba(var(--brand-rgb), 0.06)",
             },
           }}
         >
@@ -97,9 +104,9 @@ export const ExperienceCard = ({
               fontSize: { xs: 11.5, sm: 12.5 },
               fontWeight: 600,
               letterSpacing: "0.3px",
-              color: "#7610f7",
-              backgroundColor: "rgba(118, 16, 247, 0.07)",
-              border: "1px solid rgba(118, 16, 247, 0.16)",
+              color: "var(--brand)",
+              backgroundColor: "rgba(var(--brand-rgb), 0.07)",
+              border: "1px solid rgba(var(--brand-rgb), 0.16)",
               borderRadius: "6px",
               height: 26,
               maxWidth: "100%",
@@ -151,6 +158,7 @@ export const ExperienceCard = ({
             </Typography>
           )}
         </Box>
+        </Reveal>
       </Box>
     </Box>
   );

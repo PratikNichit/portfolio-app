@@ -1,183 +1,120 @@
-import { Box, Grid, Typography, Container, Button } from "@mui/material";
-import { SubTitle } from "./Components/SubTitle";
-import { SelfInfo } from "./Components/SelfInfo";
-import { useLocation, useNavigate, useParams, Link } from "react-router-dom";
+import { Box, Typography, Container, Button } from "@mui/material";
+import { useParams, Link } from "react-router-dom";
 import { useEffect } from "react";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { NavBar } from "./Components/NavBar";
+import { ProjectDetailContent } from "./Components/ProjectDetailContent";
+import { FooterSection } from "./FooterSection";
+import type { Project } from "./types";
 import data from "./data.json";
 
+const projects: Project[] = data.projectPage.ProjectList;
+
 export const ProjectDetails = () => {
-  const { state } = useLocation();
-  const navigate = useNavigate();
   const { title } = useParams<{ title: string }>();
+  const index = projects.findIndex(
+    (p) => p.title.toLowerCase() === title?.toLowerCase()
+  );
 
-  // Use router state if available, or fallback to data.json lookup
-  const project =
-    state ||
-    data.projectPage.ProjectList.find(
-      (p) =>
-        p.title.toLowerCase() === title?.toLowerCase() ||
-        encodeURIComponent(p.title) === title
-    );
-
-  // Scroll to top only on fresh visit (not on back navigation)
+  // Start at the top, including when moving on to the next project
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [title]);
 
-  if (!project) {
+  if (index === -1) {
     return (
-      <Container sx={{ py: 10, textAlign: "center" }}>
-        <Typography variant="h4" sx={{ mb: 2, fontWeight: 700 }}>
-          Project Not Found
-        </Typography>
-        <Typography variant="body1" sx={{ mb: 4, color: "text.secondary" }}>
-          The project you are looking for might have been moved or renamed.
-        </Typography>
-        <Button
-          variant="contained"
-          color="secondary"
-          component={Link}
-          to="/"
-          startIcon={<ArrowBackIcon />}
-        >
-          Back to Home
-        </Button>
-      </Container>
+      <>
+        <NavBar />
+        <Container sx={{ py: { xs: 10, md: 16 } }}>
+          <Typography component="h1" sx={{ fontWeight: 700, fontSize: { xs: 32, md: 44 } }}>
+            Project not found
+          </Typography>
+          <Typography sx={{ mt: 1.5, mb: 4, fontSize: 18, color: "#55605c" }}>
+            It might have been moved or renamed.
+          </Typography>
+          <Button
+            variant="contained"
+            color="secondary"
+            disableElevation
+            component={Link}
+            to="/#projects"
+            startIcon={<ArrowBackIcon />}
+            sx={{ textTransform: "none", fontWeight: 700, borderRadius: 2 }}
+          >
+            See all projects
+          </Button>
+        </Container>
+      </>
     );
   }
 
-  const subtitle = "Here you will find more about the project " + project.title;
+  const project = projects[index];
+  const nextProject = projects[(index + 1) % projects.length];
 
   return (
-    <Container sx={{ mb: 5 }}>
-      {/* Back button */}
-      <Box sx={{ pt: 3, pb: 1 }}>
+    <>
+      <NavBar />
+      <Container component="main" sx={{ pt: { xs: 3, md: 5 }, pb: { xs: 8, md: 12 } }}>
         <Button
+          color="secondary"
+          component={Link}
+          to="/#projects"
           startIcon={<ArrowBackIcon />}
-          onClick={() => navigate(-1)}
-          sx={{
-            textTransform: "none",
-            color: "#7610f7",
-            fontWeight: 600,
-            fontSize: 14,
-            px: 0,
-            "&:hover": { background: "transparent", opacity: 0.75 },
-          }}
+          sx={{ textTransform: "none", fontWeight: 700, fontSize: 16, ml: -1, mb: { xs: 3, md: 5 } }}
         >
-          Back to Projects
+          Back to projects
         </Button>
+        {/* key resets the animations and image state for each project */}
+        <ProjectDetailContent key={project.title} project={project} />
+      </Container>
+
+      <Box
+        component={Link}
+        to={`/ProjectDetails/${encodeURIComponent(nextProject.title)}`}
+        sx={{
+          display: "block",
+          textDecoration: "none",
+          backgroundColor: "#f5f7f6",
+          py: { xs: 5, md: 8 },
+          transition: "background-color 0.25s ease",
+          "&:hover": { backgroundColor: "rgba(var(--brand-rgb), 0.12)" },
+          "&:hover .next-arrow": { transform: "translateX(8px)" },
+          "&:focus-visible": {
+            outline: "2px solid var(--brand)",
+            outlineOffset: "-4px",
+          },
+        }}
+      >
+        <Container
+          sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 3 }}
+        >
+          <Box>
+            <Typography sx={{ fontWeight: 600, color: "#55605c" }}>Next project</Typography>
+            <Typography
+              sx={{
+                mt: 0.5,
+                fontWeight: 700,
+                fontSize: { xs: 24, md: 36 },
+                lineHeight: 1.2,
+                letterSpacing: "-0.02em",
+                color: "#16201d",
+              }}
+            >
+              {nextProject.title}
+            </Typography>
+          </Box>
+          <ArrowForwardIcon
+            className="next-arrow"
+            sx={{
+              fontSize: { xs: 32, md: 44 },
+              color: "var(--brand)",
+              transition: "transform 0.25s ease",
+            }}
+          />
+        </Container>
       </Box>
-      <SubTitle title={project.title} description={subtitle} />
-      <Grid container spacing={5} sx={{ mt: 5 }}>
-        <Grid item xs={12} md={6}>
-          <Box>
-            <Typography
-              variant="h2"
-              sx={{
-                fontWeight: 800,
-                mb: 2,
-                fontSize: {
-                  xs: 17,
-                  sm: 20,
-                  md: 25,
-                },
-              }}
-            >
-              Technology Used
-            </Typography>
-            <Box
-              sx={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: 4,
-                borderRadius: 2,
-                justifyContent: "flex-start",
-                py: 2,
-                fontWeight: 600,
-              }}
-            >
-              {project.techUsed.map(
-                (skill: { name: string; link: string }, index: number) => (
-                  <Box
-                    key={index}
-                    sx={{
-                      width: {
-                        xs: "50px",
-                        sm: "60px",
-                        md: "80px",
-                      },
-                      height: {
-                        xs: "50px",
-                        sm: "60px",
-                        md: "80px",
-                      },
-                      display: "flex",
-                      justifyContent: "flex-start",
-                      padding: 1,
-                    }}
-                  >
-                    <img
-                      src={skill.link}
-                      alt={skill.name}
-                      style={{
-                        height: "100%",
-                        width: "100%",
-                        objectFit: "contain",
-                      }}
-                    />
-                  </Box>
-                )
-              )}
-            </Box>
-          </Box>
-        </Grid>
-        <Grid item xs={12} md={6}>
-          <Box>
-            <Typography
-              variant="h2"
-              sx={{
-                fontWeight: 800,
-                mb: 2,
-                fontSize: {
-                  xs: 17,
-                  sm: 20,
-                  md: 25,
-                },
-              }}
-            >
-              More about the project
-            </Typography>
-            <SelfInfo
-              para1={project.details.para1}
-              para2={project.details.para2}
-              para3={project.details.para3}
-            />
-            <Button
-              variant="contained"
-              size="large"
-              color="secondary"
-              sx={{ my: 4 }}
-              href={project.gitLink}
-              target="_blank"
-            >
-              GitHub
-            </Button>
-            {project.viewLink && (
-              <Button
-                variant="contained"
-                size="large"
-                color="secondary"
-                sx={{ my: 4, ml: 2 }}
-                href={project.viewLink}
-                target="_blank"
-              >
-                Visit
-              </Button>
-            )}
-          </Box>
-        </Grid>
-      </Grid>
-    </Container>
+      <FooterSection />
+    </>
   );
 };
